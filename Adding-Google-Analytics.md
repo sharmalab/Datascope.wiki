@@ -1,0 +1,1 @@
+Checkout the [source code](https://github.com/sharmalab/Datascope/blob/dev/views/index.jade#L40) to add Google analytics or to add other global external scripts.
