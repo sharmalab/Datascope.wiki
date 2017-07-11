@@ -27,3 +27,6 @@ Modify these files to suit your needs.
 ### Running ###
 Run ```node app.js``` to get the application server started.
 Goto ```localhost:3000``` to see your dashboard.
+
+### Developing ###
+Refer to [the Developer Guide](devguide)
