@@ -203,6 +203,16 @@ Creates a cloropleth map by rendering a geo location file.
 Datascope is summing up the occurrences within a dataset for each state, the color gradient of a state
 meaning the number of the entries in the dataset from that state.
 
+#### Using a shape other than US map 
+You'll have to change the `dc.js` projection to support whatever shape(county, world etc) you have. For example to view Atlanta, GA counties using [Georgia's GeoJSON](http://catalog.civicdashboards.com/dataset/2381e107-5e3a-49bc-bd1d-d56bc5afaf64/resource/a4715d74-198f-479d-9399-c9cd2179f5b7/download/2f9369a52d3f4debadf271ddc4e957d9temp.geojson). Modify the projection to zoom and center into Georgia
+```
+     _chart.projection = function (projection) {
+         projection = d3.geo.albers().center([14,33.7]).scale(20000);
+         _geoPath.projection(projection);
+         _projectionFlag = true;
+         return _chart;
+```
+
 ### 6. markerMap ###
 Creates a leaflet map containing markers that are specified in the dataset.
 
