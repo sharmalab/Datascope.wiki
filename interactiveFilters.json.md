@@ -1,74 +1,79 @@
-###interactiveFilters.json###
+### interactiveFilters.json ###
 
-This file describes how the dashboard should look like.
+Used to define the interactive filters panel that is displayed on the left of the dashboard. 
+
+This file describes how the dashboard should look like. 
 ```
-#!javascript
-
 [
     {
-        "name": "id",
-        "datatype": "integer",
-        "visual-attribute": true
-    },
+        "attributeName": "A",
+        "visualization": {
+            "visType": "rowChart"
+        },
+        "statistics": "default"
+    },    
     {
-        "name": "guid",
-        "datatype": "string",
-        "visual-attribute": true
-    },
-    {
-        "name": "name",
-        "datatype": "string",
-        "visual-attribute": true
-    },
-    {
-        "name": "registered",
-        "datatype": "string",
-        "visual-attribute": true
-    },
-    {
-        "name": "gender",
-        "datatype": "string",
-        "filtering-attribute": true,
-        "filtering-attribute-order": 4,
-        "visualization-type": "pieChart",
-        "filter": "male"
-    },
-    {
-        "name": "age",
-        "datatype": "integer",
-        "filtering-attribute": true,
-        "visual-attribute": true,
-        "filtering-attribute-order": 1,
-        "visualization-type": "barChart",
-        "domain": [
-            20,
-            40
-        ],
-        "filter": [
-            23,
-            30
+        "attributeName": "B",
+        "visualization": {
+            "visType": "pieChart"
+        },
+        "statistics": [
+            "count", "mean", "custom-myStat"
         ]
-    },
+    },    
     {
-        "name": "isActive",
-        "datatype": "boolean",
-        "filtering-attribute": true,
-        "visual-attribute": true,
-        "filtering-attribute-order": 3,
-        "visualization-type": "pieChart"
+        "attributeName": "C",
+        "visualization": {
+            "visType": "pieChart"
+        },
+        "statistics": [
+            "min", "max", "mean", "distinct", "median", "stdev", "count"
+        ]
+    },   
+    {
+        "attributeName": "D",
+        "visualization": {
+            "visType": "pieChart"
+        },
+        "statistics": "default"
     }
+        
 ]
+
 
 ```
 
-* **name**(String): The name of the attribute with which it is refered to. It should be the same as provided in the backend schema.
-* **datatype**(String): The type of data. This information is unused as of now.
-* **filtering-attribute**(Boolean): If true it is considered as a filtering attribute and is expected to have a ```filtering-attribute-order```, ```visualization-type```
-* **visual-attribute**(Boolean): If the attribute is used just as for rendering visualizations based on the filters of the filtering attributes. Example could be an attribute that is shown on the data-table but cannot be filtered.
-* **filtering-attribute-order**(Integer):
-* **visualization-type**(String): The type of visualization to be done. Currently supports: "barChart" and "pieChart".
-* **domain**(Array of 2 integers): Required if the visualization type is barChart. Gives information about the extent of the data.
-* **filter**: If this entry is provided the corresponding filter is applied to the attribute.
+* **attributeName**(String): The name of the attribute with which it is refered to. It should be the same as provided in the backend schema.
+* visualization(Object): Used to define information regarding the visualization. 
+* **visType**(String): The type of visualization to be done. Currently supports: ```barChart```, ```rowChart``` and ```pieChart```.
+* **statistics**: The types of statistics to be computed for the attribute which it is refered to.
 
-### TODOs ###
-* **Label** We should have a another field called "label" in the schema. The label would provide a ```label-name``` to display an attribute instead of the ```name```.
+
+### Notes on ```visTypes```
+* The datatype of the attribute must be ```enum```(in the ```dataDescription.json```) for  ```rowChart``` and ```pieChart```
+* ```barChart``` must have ```float``` or ```integer``` as their dataType.
+
+### Notes on ```statistics```
+* The statistics can be computed on all types of attributes but there are different statistics that make sense for different attributes.
+* By omitting this field, no statistics will be shown for that attribute.
+* ```statistics``` having ```default``` will automatically calculate all the possible statistics for that attribute
+    * ```number``` or ```integer``` attributes default statistics are: ```count```, ```distinct```, ```min```, ```max```, ```mean```, ```median```, ```stdev```.
+    * other attributes types default statistics are: ```count``` and ```distinct```.
+* for custom statistics, ```statistics``` are accepting an array containing one or more statistics. Thus, the array can contain:
+    * one or more of the abovementioned statistics (Ex: "count", "mean", etc)
+    * one or more of custom created statistics. For using custom created statistics, the user needs firstly to create
+    them in ```/modules/customStatistics.js```. The name is at the user's choice but they need to be put in the global
+    context. When specifing them within the configuration file, the name needs to have a certain format: "custom-" +
+    the name of the statistic as it was named in ```customStatistics.js``` file. Ex: "custom-myStat". Further is an
+    example of implementing a new statistic:
+
+    ```
+    global.sum = function (data, attr) {
+        var sum = 0;
+        for (index in data) {
+            sum += data[index][attr];
+        }
+        return sum;
+    };
+    ```
+
