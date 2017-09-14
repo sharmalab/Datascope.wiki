@@ -1,8 +1,8 @@
 # Contents
-1. [Annotated Source](#markdown-header-annotated-source-code)
-2. [Schema definitions](#markdown-header-schemas)
-3. [Adding support for new data sources](#markdown-header-adding-support-for-new-data-sources)
-4. [Adding support for new visualizations](#markdown-header-adding-support-for-new-visualizations)
+1. [Annotated Source](#annotated-source-code)
+2. [Schema definitions](#schemas)
+3. [Adding support for new data sources](#adding-support-for-new-data-sources)
+4. [Adding support for new visualizations](#adding-support-for-more-interactive-filters)
 
 # Adding support for new data sources
 
