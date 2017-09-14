@@ -1,10 +1,10 @@
-#Contents
+# Contents
 1. [Annotated Source](#markdown-header-annotated-source-code)
 2. [Schema definitions](#markdown-header-schemas)
 3. [Adding support for new data sources](#markdown-header-adding-support-for-new-data-sources)
 4. [Adding support for new visualizations](#markdown-header-adding-support-for-new-visualizations)
 
-#Adding support for new data sources
+# Adding support for new data sources
 
 In ```modules/loadDataSource.js``` we have functions that allow us to obtain data from different data sources. We can extend it add functionality to support newer data sources. The function must have 4 parts:
 
@@ -41,7 +41,7 @@ function newSource(options, callback){
 
 ```
 
-#Adding support for new visualizations
+# Adding support for new visualizations
 
 Support for new visualizations can be done using these 3 steps:
 
@@ -58,7 +58,7 @@ The information required by the client is provided by the server ```app.js```. T
 3. ***Register the rendering functions***
 Now in ```public/javascripts/main.js``` we have ```renderVisualisation()``` and ```renderVisualizationInit()``` where you need to register your visualization's ```render()``` and ```renderInit()``` functions.
 
-#Adding support for more interactive filters
+# Adding support for more interactive filters
 
 Have a look at at the [https://github.com/dc-js](dc.js documentation) for creating new dc.js objects. We create *fake dimension* and *fake group* to work with dc.js. The actual crossfilter dimensions and groups are on the server. Following is a sample definition for the dimensions and groups we use on the client side:
 
