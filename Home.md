@@ -7,7 +7,7 @@
 
 ### Configuring ###
 
-The configuration files are available at ```public/config```. There are 4 configuration files:
+The configuration files are available at ```config```. There are 4 configuration files:
 
 1. ***dataSource.json***
 The ```dataSource.json``` file specifies information about the data repository. Refer to the [dataSource.json documentation](dataSource.json) for a detailed description.
