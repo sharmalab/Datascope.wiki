@@ -1,4 +1,4 @@
-###dataDescription###
+### dataDescription
 
 The dataDescription.json file is the specification that the data provider provides, which provides the system, the information pertaining to the number of attributes, the type of each attribute, whether or not filtering would be performed on the attribute etc.
 
